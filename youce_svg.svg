@@ -1,145 +1,67 @@
-<svg viewBox="0 0 1200 480" width="1200" height="480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TALIBI monochrome hand-drawn sketch banner">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+  <title id="title">TALIBI — The Unknown / Infinite Loop</title>
+  <desc id="desc">A psychological noir scene with an endless animated corridor, violet and pink lights, and an anonymous silhouette.</desc>
   <defs>
-    <!-- Rough ink distortion -->
-    <filter id="roughInk" x="-10%" y="-20%" width="120%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.045" numOctaves="2" seed="17" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-
-    <!-- Fine scratch distortion -->
-    <filter id="scratchDistort" x="-20%" y="-20%" width="140%" height="140%">
-      <feTurbulence type="turbulence" baseFrequency="0.025 0.11" numOctaves="1" seed="8" result="turb"/>
-      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.2" xChannelSelector="R" yChannelSelector="B"/>
-    </filter>
-
-    <!-- Tiny grain, like scanned ink -->
-    <filter id="grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="
-        1 0 0 0 0
-        0 1 0 0 0
-        0 0 1 0 0
-        0 0 0 .12 0"/>
-    </filter>
-
+    <linearGradient id="base" x2="1" y2="1"><stop stop-color="#100e1b"/><stop offset="1" stop-color="#291827"/></linearGradient>
+    <radialGradient id="violet"><stop stop-color="#a778f5" stop-opacity=".72"/><stop offset="1" stop-color="#a778f5" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pink"><stop stop-color="#f47ebc" stop-opacity=".65"/><stop offset="1" stop-color="#f47ebc" stop-opacity="0"/></radialGradient>
+    <linearGradient id="door" x2=".7" y2="1"><stop stop-color="#b080f5"/><stop offset=".6" stop-color="#ee8dcf"/><stop offset="1" stop-color="#ffc19c"/></linearGradient>
+    <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#e499cc" stop-opacity=".34"/><stop offset="1" stop-color="#e499cc" stop-opacity="0"/></linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a778f5"/><stop offset=".5" stop-color="#f47ebc"/><stop offset="1" stop-color="#ffc19c"/></linearGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="portalClip"><rect x="855" y="85" width="160" height="267"/></clipPath>
+    <clipPath id="canvasClip"><rect width="1200" height="480"/></clipPath>
+    <path id="eight" d="M935 218 C876 135 815 139 815 218 C815 297 876 301 935 218 C994 135 1055 139 1055 218 C1055 297 994 301 935 218 Z" pathLength="1000"/>
     <style>
-      .word {
-        font-family: Impact, Haettenschweiler, "Arial Narrow Bold", Arial, sans-serif;
-        font-size: 150px;
-        font-weight: 900;
-        letter-spacing: 22px;
-        fill: #fff;
-        filter: url(#roughInk);
-      }
-
-      .ghost {
-        font-family: Impact, Haettenschweiler, "Arial Narrow Bold", Arial, sans-serif;
-        font-size: 150px;
-        font-weight: 900;
-        letter-spacing: 22px;
-        fill: none;
-        stroke: #fff;
-        stroke-width: 2.2;
-        opacity: .22;
-        filter: url(#scratchDistort);
-      }
-
-      .scratch {
-        fill: none;
-        stroke: #fff;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        filter: url(#scratchDistort);
-      }
-
-      .blink { animation: blink 3.2s ease-in-out infinite; }
-      .driftA { animation: driftA 4.8s ease-in-out infinite; }
-      .driftB { animation: driftB 5.6s ease-in-out infinite; }
-      .scan { animation: scan 5.5s linear infinite; }
-
-      @keyframes blink {
-        0%,100% { opacity:.18; }
-        50% { opacity:.65; }
-      }
-      @keyframes driftA {
-        0%,100% { transform: translate(0,0); }
-        50% { transform: translate(4px,-3px); }
-      }
-      @keyframes driftB {
-        0%,100% { transform: translate(0,0); }
-        50% { transform: translate(-5px,3px); }
-      }
-      @keyframes scan {
-        0% { transform: translateX(-1300px); opacity:0; }
-        10% { opacity:.26; }
-        50% { opacity:.08; }
-        100% { transform: translateX(1300px); opacity:0; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        * { animation: none !important; }
-      }
+      .violet {animation: violetDrift 12s ease-in-out infinite;}
+      .pink {animation: pinkDrift 12s ease-in-out infinite;}
+      .portal {animation: breathe 8s ease-in-out infinite;}
+      .doorSweep {animation: sweep 8s ease-in-out infinite;}
+      .frame {transform-origin:935px 218px; animation: approach 8s linear infinite; opacity:0;}
+      .f1 {animation-delay:-2s}.f2 {animation-delay:-4s}.f3 {animation-delay:-6s}
+      .trace {stroke-dasharray:105 895; animation: orbit 8s linear infinite;}
+      .trace2 {stroke-dasharray:30 970; animation: orbit 8s linear infinite; animation-delay:-4s;}
+      .dust {animation: float 8s ease-in-out infinite;}.d1{animation-delay:-2s}.d2{animation-delay:-4s}.d3{animation-delay:-6s}
+      .rule {stroke-dasharray:95 495; animation: rule 8s linear infinite;}
+      .shadow {transform-origin:935px 352px;animation: shadow 8s ease-in-out infinite;}
+      @keyframes violetDrift {0%,100%{transform:translate(0,0)}50%{transform:translate(190px,75px)}}
+      @keyframes pinkDrift {0%,100%{transform:translate(0,0)}50%{transform:translate(-150px,-105px)}}
+      @keyframes breathe {0%,100%{opacity:.76}50%{opacity:1}}
+      @keyframes sweep {0%,100%{transform:translateX(-100px);opacity:0}20%{opacity:.22}65%{opacity:.12}80%{transform:translateX(220px);opacity:0}}
+      @keyframes approach {0%{transform:scale(.88);opacity:0}15%{opacity:.33}75%{opacity:.12}100%{transform:scale(3);opacity:0}}
+      @keyframes orbit {from{stroke-dashoffset:0}to{stroke-dashoffset:-1000}}
+      @keyframes float {0%,100%{transform:translate(0,0);opacity:.12}50%{transform:translate(13px,-24px);opacity:.75}}
+      @keyframes rule {from{stroke-dashoffset:95}to{stroke-dashoffset:-495}}
+      @keyframes shadow {0%,100%{transform:scaleX(.85);opacity:.35}50%{transform:scaleX(1.16);opacity:.55}}
+      @media(prefers-reduced-motion:reduce){*{animation:none!important}.frame{opacity:0}.doorSweep{opacity:0}.trace,.trace2{opacity:.45}}
     </style>
   </defs>
-
-  <!-- Deep black background -->
-  <rect width="1200" height="480" fill="#000"/>
-
-  <!-- rough upper sketch strokes -->
-  <g class="scratch driftA" opacity=".92" stroke-width="3.2">
-    <path d="M78 138 C190 104 328 91 450 109 C530 121 608 128 690 120"/>
-    <path d="M92 150 C224 110 348 105 458 119 C553 130 642 140 756 124" opacity=".7"/>
-    <path d="M108 164 C248 130 352 126 470 137 C590 148 690 145 815 126" opacity=".42"/>
-    <path d="M110 174 C203 151 273 145 336 151" opacity=".55"/>
-    <path d="M690 104 C778 99 874 108 972 136 C1035 154 1091 173 1135 196" opacity=".42"/>
+  <g clip-path="url(#canvasClip)">
+    <rect width="1200" height="480" fill="url(#base)"/>
+    <ellipse class="violet" cx="100" cy="50" rx="680" ry="460" fill="url(#violet)" opacity=".35"/>
+    <ellipse class="pink" cx="1100" cy="410" rx="490" ry="350" fill="url(#pink)" opacity=".38"/>
+    <g fill="none" stroke="#eabce9" stroke-opacity=".11"><path d="M0 0L855 143M1200 0L1015 143M0 480L855 352M1200 480L1015 352"/><path d="M780 0V480M1080 0V480"/></g>
+    <g fill="none" stroke="url(#trail)" stroke-width="1.1">
+      <rect class="frame" x="855" y="85" width="160" height="267"/>
+      <rect class="frame f1" x="855" y="85" width="160" height="267"/>
+      <rect class="frame f2" x="855" y="85" width="160" height="267"/>
+      <rect class="frame f3" x="855" y="85" width="160" height="267"/>
+    </g>
+    <g class="portal"><rect x="855" y="85" width="160" height="267" fill="url(#door)"/><path d="M855 352H1015L1155 480H715Z" fill="url(#floor)"/></g>
+    <g clip-path="url(#portalClip)"><path class="doorSweep" d="M815 85H850L905 352H870Z" fill="url(#sweep)" opacity="0"/></g>
+    <g fill="none" stroke-linecap="round">
+      <use href="#eight" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#eight" stroke="#f6c2e2" stroke-width=".75" opacity=".18"/>
+      <use href="#eight" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#eight" class="trace" stroke="url(#trail)" stroke-width="1.8" opacity=".85"/>
+      <use href="#eight" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#eight" class="trace2" stroke="#fff1e9" stroke-width="1.4" opacity=".8"/>
+    </g>
+    <path class="shadow" d="M917 352H956L990 480H850Z" fill="#17121e" opacity=".38"/>
+    <g fill="#181321"><path d="M920 196Q911 182 918 165Q927 150 942 155Q958 160 956 180L950 196Z"/><path d="M922 192L950 192 952 205Q973 211 979 231L988 292 975 295 965 249 964 292 956 352H943L937 295 931 352H917L911 289 913 250 900 293 887 289 898 230Q902 211 920 205Z"/></g>
+    <g fill="#f8d1e9">
+      <circle class="dust" cx="758" cy="174" r="1.6" opacity=".4"/><circle class="dust d1" cx="1082" cy="138" r="1.3" opacity=".4"/><circle class="dust d2" cx="1040" cy="317" r="1.7" opacity=".4"/><circle class="dust d3" cx="811" cy="335" r="1.2" opacity=".4"/><circle class="dust d2" cx="1152" cy="276" r="1" opacity=".4"/><circle class="dust d1" cx="721" cy="93" r="1" opacity=".4"/>
+    </g>
+    <g fill="#fff5f8"><text x="90" y="87" font-family="monospace" font-size="12" letter-spacing="5" opacity=".55">Y O U S S E F</text><text x="82" y="269" font-family="Georgia,Times New Roman,serif" font-size="128" letter-spacing="5">TALIBI</text></g>
+    <path d="M90 302H680" stroke="#d99bdc" stroke-opacity=".5"/><path class="rule" d="M90 302H680" stroke="#ffd2e7" stroke-width="1.7" opacity=".8"/><circle cx="90" cy="302" r="3" fill="#f4a5c9"/>
+    <g fill="#e4c8e4" font-family="monospace" font-size="11" letter-spacing="3" opacity=".6"><text x="90" y="421">01 / THE UNKNOWN</text><text x="1105" y="421" text-anchor="end">名前のない影</text></g>
+    <rect x="24" y="24" width="1152" height="432" fill="none" stroke="#dfb6e6" stroke-opacity=".17"/>
   </g>
-
-  <!-- left and right speed scratches -->
-  <g class="scratch driftB" stroke-width="2.4" opacity=".62">
-    <path d="M18 228 C116 209 185 210 260 220"/>
-    <path d="M31 246 C124 229 182 233 240 239" opacity=".65"/>
-    <path d="M32 268 C96 254 151 257 207 264" opacity=".38"/>
-    <path d="M938 224 C1025 214 1098 219 1182 235"/>
-    <path d="M970 248 C1049 241 1101 247 1188 265" opacity=".62"/>
-    <path d="M1010 273 C1072 270 1129 279 1188 292" opacity=".34"/>
-  </g>
-
-  <!-- faint offset outlines to mimic dry-brush edges -->
-  <text x="121" y="307" class="ghost" opacity=".15">TALIBI</text>
-  <text x="116" y="311" class="ghost" opacity=".11">TALIBI</text>
-
-  <!-- Main white word -->
-  <text x="120" y="305" class="word">TALIBI</text>
-
-  <!-- cuts / ink breaks -->
-  <g stroke="#000" stroke-width="5" opacity=".92" filter="url(#scratchDistort)">
-    <path d="M152 249 L252 244"/>
-    <path d="M326 284 L414 275"/>
-    <path d="M481 228 L558 221"/>
-    <path d="M624 295 L677 289"/>
-    <path d="M754 241 L842 233"/>
-    <path d="M948 270 L1003 264"/>
-  </g>
-
-  <!-- lower ink scratches, inspired by eyelash/charcoal marks -->
-  <g class="scratch" stroke-width="2.3" opacity=".88">
-    <path d="M173 337 C290 358 408 357 519 338"/>
-    <path d="M210 348 C320 370 450 367 566 344" opacity=".68"/>
-    <path d="M596 347 C717 364 852 360 1005 334"/>
-    <path d="M653 360 C778 378 895 367 1030 343" opacity=".62"/>
-  </g>
-
-  <!-- small scratch clusters -->
-  <g class="scratch blink" stroke-width="1.6" opacity=".55">
-    <path d="M107 103 l34 -8 M126 116 l42 -10 M1041 118 l48 13 M1058 132 l55 17"/>
-    <path d="M279 388 l33 -5 M321 397 l50 -7 M851 391 l41 -5 M902 385 l58 -10"/>
-  </g>
-
-  <!-- subtle white scan streak -->
-  <g class="scan">
-    <rect x="-250" y="0" width="110" height="480" fill="#fff" opacity=".05" transform="skewX(-18)"/>
-  </g>
-
-  <!-- grain overlay -->
-  <rect width="1200" height="480" filter="url(#grain)" opacity=".34"/>
 </svg>
